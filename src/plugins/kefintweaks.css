@@ -35,6 +35,9 @@
  * is already the same as a real card waiting for its art: the frame is white at 0.12 in both. So without
  * the text bars and the shimmer sweep, nothing visible happens at the swap, and the art fades in over the
  * same frame (src/pages/home.css).
+ *
+ * Spotlight rows on phones: KefinTweaks takes the width off jellyfin's 3.3 % side padding, and Home's rows have their
+ * own (src/pages/home.css), so the box would sit off centre.
  */
 
 #reactRoot > div > main :is(.watchlist-button, .watchlist-icon)[data-active="true"],
@@ -74,6 +77,25 @@ body:has(> #reactRoot > div > main) .section-controls-more-item:has(> :is(.refre
 #reactRoot > div > main #homeTab .skeleton-text-line,
 :where(:root[data-theme]:not(.layout-tv)) #reactRoot > .skinBody #homeTab .skeleton-text-line {
     visibility: hidden;
+}
+
+/* ── Spotlight rows on phones: the rows' inset on both sides, and their spacing in place of 2em. A borderless one runs
+   from edge to edge, and overlaps the rows around it with margins of its own. ── */
+.layout-mobile #reactRoot > div > main #homeTab .spotlight-section,
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody #homeTab .spotlight-section {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.layout-mobile #reactRoot > div > main #homeTab .spotlight-section:not([data-layout="Borderless"]),
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody #homeTab .spotlight-section:not([data-layout="Borderless"]) {
+    margin-block: var(--pl-row-spacing);
+    padding-inline: max(var(--pl-inset), env(safe-area-inset-left, 0px)) max(var(--pl-inset), env(safe-area-inset-right, 0px));
+}
+
+.layout-mobile #reactRoot > div > main #homeTab .spotlight-section[data-layout="Borderless"],
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody #homeTab .spotlight-section[data-layout="Borderless"] {
+    padding-inline: 0;
 }
 
 /* ── Breadcrumb row ── */

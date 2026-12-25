@@ -315,8 +315,12 @@
     --pl-sheet-row: 44px; /* touch floor */
     --pl-item-menu-row: 44px;
     --pl-vpt: calc(100vmin / 820); /* the short side, so a phone on its side keeps its proportions: from the width, its Spotlight logo would be taller than the Spotlight */
-    --pl-inset: calc(44 * var(--pl-vpt));
+    --pl-inset: calc(24 * var(--pl-vpt)); /* 12px on a 412px phone */
     --pl-gap: 8px; /* all of it in the card's margin (src/components/rows.css): the column-gap that tops a desktop's up is negative here, which counts as 0 */
+    --pl-row-title: 1.35rem; /* row titles: jellyfin's are 1.5rem */
+    --pl-row-title-line: calc(1.35 * var(--pl-row-title));
+    --pl-row-spacing: 1.2rem; /* jellyfin's is 1.8rem; tighter still below 50em */
+    --pl-first-row: calc(var(--pl-row-spacing) + var(--pl-row-title-line) + 0.6rem + (var(--pl-row-card-landscape) - var(--pl-gap)) * 9 / 16 * var(--pl-first-row-shown));
     --pl-detail-panel-pad: 1.25rem;
     --pl-detail-veil-brightness: 0.72; /* the desktop's --pl-detail-veil, in the art's own filter, and a little stronger: a phone's crop of a bright backdrop fills the whole screen, and the header's text sits right on it */
     --pl-detail-inline: max(5vw, env(safe-area-inset-left, 0px)); /* jellyfin's 5 %, clear of the camera on a phone on its side */
@@ -344,25 +348,24 @@
     }
 }
 
-/* jellyfin's cards drop their bottom margin from 1.8em to 1.2em at this width (cardbuilder/card.scss). The row spacing follows
-   it: past their margin, the details page's last row would pull its captions under .detailSection's clip. */
+/* Rows sit closer together on a small screen. jellyfin's cards tighten at this width too, from 1.8em to 1.2em
+   (cardbuilder/card.scss). */
 @media (max-width: 50em) {
     .layout-mobile {
-        --pl-row-spacing: 1.2rem;
-        --pl-first-row: calc(3.83rem + (var(--pl-row-card-landscape) - var(--pl-gap)) * 9 / 16 * var(--pl-first-row-shown));
+        --pl-row-spacing: 0.8rem;
     }
 }
 
 /* Upright, Home opens higher: all of the first row and 40 % of the second row's posters, for two
-   landscape rows. Panel top to first poster is the row spacing + 2.63rem, as above; poster to poster is the row spacing +
-   4.35rem, at 320-430px on both phone rems. A row where no card has a caption shows a little more. On its side a
+   landscape rows. Panel top to first poster is the row spacing, the title and the card's 0.6rem top margin, as above;
+   poster to poster is the same again and a 1.73rem caption. A row where no card has a caption shows a little more. On its side a
    phone has no height for this: one row already takes the lower half. The floor is what the hero has to hold, the bar, a
    full-size logo and two lines of overview, so a very short window shows less of the row instead of losing the logo. */
 @media (orientation: portrait) {
     .layout-mobile {
         --pl-next-row-shown: 0.4;
         --pl-row-poster-landscape: calc((var(--pl-row-card-landscape) - var(--pl-gap)) * 9 / 16);
-        --pl-first-row: calc(2 * var(--pl-row-spacing) + 6.98rem + var(--pl-row-poster-landscape) * (1 + var(--pl-next-row-shown)));
+        --pl-first-row: calc(2 * (var(--pl-row-spacing) + var(--pl-row-title-line) + 0.6rem) + 1.73rem + var(--pl-row-poster-landscape) * (1 + var(--pl-next-row-shown)));
         --pl-hero-min: calc(var(--pl-appbar-height) + 220 * var(--pl-vpt) + 2 * var(--pl-size-callout) * 38 / 31 + 8px);
     }
 }

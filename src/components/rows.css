@@ -44,6 +44,15 @@
     margin-inline-end: var(--pl-gap);
 }
 
+/* Rows sit closer together too, in rows and in grids. The space under a poster is jellyfin's .cardBox-bottompadded margin,
+   which it sets with !important (card.scss), so !important here as well. KefinTweaks' gapless rows, and its film reel and
+   wood borders, take that margin away and stay as they are. The details page's last row takes the same space back
+   (src/pages/details-glass.css), so the two have to match. */
+.layout-mobile #reactRoot > div > main .itemsContainer:not([data-gapless="true"], [data-border-style="film-reel"] *, [data-border-style="wood"] *) > .card > .cardBox-bottompadded,
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody .itemsContainer:not([data-gapless="true"], [data-border-style="film-reel"] *, [data-border-style="wood"] *) > .card > .cardBox-bottompadded {
+    margin-bottom: var(--pl-row-spacing) !important;
+}
+
 /* The A–Z strip beside a library's grid is fixed over the page's right edge. Legacy keeps room for it
    (.padded-right-withalphapicker), but Modern leaves that to the last card's margin, so the grid makes up what the margin
    lost. The rest is jellyfin's own .padded-right. */

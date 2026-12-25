@@ -139,6 +139,13 @@
     padding-top: 0;
 }
 
+/* Phones: a title that isn't in a container has padding of its own, 0.5em above and 0.2em below, so its row would stand
+   further apart than the others. */
+.layout-mobile #reactRoot > div > main #homeTab > .homeSectionsContainer .sectionTitle-cards,
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody #homeTab > .homeSectionsContainer .sectionTitle-cards {
+    padding-block: 0;
+}
+
 html:has(> body > .appfooter > .nowPlayingBar:not(.nowPlayingBar-hidden)) {
     --pl-page-room: calc(env(safe-area-inset-bottom, 0px) + 5em);
 }

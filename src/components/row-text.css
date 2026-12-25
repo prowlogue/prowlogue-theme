@@ -26,6 +26,12 @@ html:where([data-theme]:not(.layout-tv)):has(> body > #reactRoot > .skinBody) {
     text-shadow: var(--pl-label-shadow);
 }
 
+/* Phones: a little smaller, and the chevron of a linked title with it. */
+.layout-mobile #reactRoot > div > main :is(.sectionTitle-cards, .sectionTitleTextButton > .material-icons),
+.layout-mobile:where([data-theme]) #reactRoot > .skinBody :is(.sectionTitle-cards, .sectionTitleTextButton > .material-icons) {
+    font-size: var(--pl-row-title);
+}
+
 #reactRoot > div > main .cardText,
 :where(:root[data-theme]:not(.layout-tv)) #reactRoot > .skinBody .cardText {
     color: var(--pl-text);
