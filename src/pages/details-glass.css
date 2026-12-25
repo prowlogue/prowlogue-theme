@@ -1409,15 +1409,9 @@ body:has(> #reactRoot > div > main > .mainAnimatedPages > #itemDetailPage:not(.h
 }
 
 /* A collection's grid. A phone's panel is about as wide as its screen, so jellyfin's own columns fit it, three on an
-   upright phone. They fill the line exactly, so the gap a row has between posters would push the last one onto the
-   next line. */
-.layout-mobile #reactRoot > div > main #itemDetailPage .vertical-wrap,
-.layout-mobile:where([data-theme]) #reactRoot > .skinBody #itemDetailPage .vertical-wrap {
-    column-gap: 0;
-}
-
-/* The panel's padding is enough: titles and posters start on the overview's edge, and the last poster ends on its other
-   one, with the card's 1.2em right margin past it. That makes them the size of a library's. */
+   upright phone. They fill the line exactly: any column-gap would push the last poster onto the next line, so the space
+   between them is only the card's margin (--pl-gap, src/tokens.css). The panel's padding is enough at the sides: titles
+   and posters start on the overview's edge, and the last poster ends on its other one, with its margin past it. */
 .layout-mobile #reactRoot > div > main #itemDetailPage .collectionItems :is(.padded-left, .padded-right),
 .layout-mobile:where([data-theme]) #reactRoot > .skinBody #itemDetailPage .collectionItems :is(.padded-left, .padded-right) {
     padding-inline: 0;
@@ -1425,14 +1419,14 @@ body:has(> #reactRoot > div > main > .mainAnimatedPages > #itemDetailPage:not(.h
 
 .layout-mobile #reactRoot > div > main #itemDetailPage .collectionItems .collectionItemsContainer,
 .layout-mobile:where([data-theme]) #reactRoot > .skinBody #itemDetailPage .collectionItems .collectionItemsContainer {
-    margin-inline-end: -1.2em;
+    margin-inline-end: calc(-1 * var(--pl-gap));
 }
 
 /* Jellyfin Enhanced's grids, a collection's missing films and a person's other titles, take the same edges. They're in
    the lower panel, which has no right padding. */
 .layout-mobile #reactRoot > div > main #itemDetailPage .detailPageSecondaryContainer .vertical-wrap.padded-right,
 .layout-mobile:where([data-theme]) #reactRoot > .skinBody #itemDetailPage .detailPageSecondaryContainer .vertical-wrap.padded-right {
-    padding-inline-end: calc(max(5%, env(safe-area-inset-right, 0px)) - 1.2em);
+    padding-inline-end: calc(max(5%, env(safe-area-inset-right, 0px)) - var(--pl-gap));
 }
 
 .layout-mobile #reactRoot > div > main #itemDetailPage .jellyseerr-collection-discovery-section > .padded-left,

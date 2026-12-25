@@ -31,7 +31,8 @@
  * Row alignment: titles, posters and the ‹ › buttons sit on the hero's own inset instead of jellyfin's
  * 3.3 %, so everything shares one left edge. The space between posters is the card's 1.2em right margin
  * inside a fixed card width, so a larger margin would shrink the poster; the difference to --pl-gap goes
- * on the flex row instead, and posters keep jellyfin's size. KefinTweaks' gapless rows are left alone.
+ * on the flex row instead, and posters keep jellyfin's size. Phones have a narrower margin and nothing on the row
+ * (src/components/rows.css). KefinTweaks' gapless rows are left alone.
  */
 
 #reactRoot > div > main #homeTab :is(.padded-left, .emby-scroller),

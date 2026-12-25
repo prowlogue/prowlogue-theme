@@ -106,9 +106,9 @@
     /* On load the screen ends partway down the first row's posters, so the rows start that far above the
        screen bottom, at any window size, and never above mid-screen. The row is a landscape Continue
        Watching row: panel padding 1.8 + title 2.03 + card margin .6 = 4.43rem, plus the shown part of the
-       16:9 poster inside the card's .6rem side margins. */
+       16:9 poster inside the card, less its side margin: jellyfin's 1.2rem, or a phone's narrower --pl-gap. */
     --pl-first-row-shown: 0.6;
-    --pl-first-row: calc(4.43rem + (var(--pl-row-card-landscape) - 1.2rem) * 9 / 16 * var(--pl-first-row-shown));
+    --pl-first-row: calc(4.43rem + (var(--pl-row-card-landscape) - min(1.2rem, var(--pl-gap))) * 9 / 16 * var(--pl-first-row-shown));
     --pl-hero-height: max(50vh, 100vh - var(--pl-first-row));
     --pl-row-card-landscape: 72vw; /* jellyfin's .overflowBackdropCard; breakpoints at the end of this file */
     --pl-page-room: env(safe-area-inset-bottom, 0px); /* room under Home; src/pages/home.css adds the now-playing bar's while it shows */
@@ -316,6 +316,7 @@
     --pl-item-menu-row: 44px;
     --pl-vpt: calc(100vmin / 820); /* the short side, so a phone on its side keeps its proportions: from the width, its Spotlight logo would be taller than the Spotlight */
     --pl-inset: calc(44 * var(--pl-vpt));
+    --pl-gap: 8px; /* all of it in the card's margin (src/components/rows.css): the column-gap that tops a desktop's up is negative here, which counts as 0 */
     --pl-detail-panel-pad: 1.25rem;
     --pl-detail-veil-brightness: 0.72; /* the desktop's --pl-detail-veil, in the art's own filter, and a little stronger: a phone's crop of a bright backdrop fills the whole screen, and the header's text sits right on it */
     --pl-detail-inline: max(5vw, env(safe-area-inset-left, 0px)); /* jellyfin's 5 %, clear of the camera on a phone on its side */
@@ -348,7 +349,7 @@
 @media (max-width: 50em) {
     .layout-mobile {
         --pl-row-spacing: 1.2rem;
-        --pl-first-row: calc(3.83rem + (var(--pl-row-card-landscape) - 1.2rem) * 9 / 16 * var(--pl-first-row-shown));
+        --pl-first-row: calc(3.83rem + (var(--pl-row-card-landscape) - var(--pl-gap)) * 9 / 16 * var(--pl-first-row-shown));
     }
 }
 
@@ -360,9 +361,16 @@
 @media (orientation: portrait) {
     .layout-mobile {
         --pl-next-row-shown: 0.4;
-        --pl-row-poster-landscape: calc((var(--pl-row-card-landscape) - 1.2rem) * 9 / 16);
+        --pl-row-poster-landscape: calc((var(--pl-row-card-landscape) - var(--pl-gap)) * 9 / 16);
         --pl-first-row: calc(2 * var(--pl-row-spacing) + 6.98rem + var(--pl-row-poster-landscape) * (1 + var(--pl-next-row-shown)));
         --pl-hero-min: calc(var(--pl-appbar-height) + 220 * var(--pl-vpt) + 2 * var(--pl-size-callout) * 38 / 31 + 8px);
+    }
+}
+
+/* The wide card on an upright phone, narrower than jellyfin's 72vw by what its margin loses (src/components/rows.css). */
+@media (orientation: portrait) and (max-width: 34.99em) {
+    .layout-mobile {
+        --pl-row-card-landscape: 70vw;
     }
 }
 
