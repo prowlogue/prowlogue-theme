@@ -37,14 +37,21 @@
     }
 }
 
-/* Upright phones: portrait posters in rows take 40 % of the width, jellyfin's .overflowPortraitCard below 25em
-   (cardbuilder/card.scss), so two and a half share the screen on every phone and the next one always peeks in. From
-   25em jellyfin fits 3.2, too small to tap comfortably. A phone on its side keeps jellyfin's size, because its
+/* Upright phones: portrait posters in rows take 36 % of the width, between jellyfin's two sizes for them, 40 % below
+   25em and 31.2 % from there (.overflowPortraitCard, cardbuilder/card.scss). Two and a good half of the third share the
+   screen on every phone, so the next one always peeks in. A phone on its side keeps jellyfin's size, because its
    poster already takes most of the height under the bar, and 43.75em is where jellyfin's tablet sizes start.
    KefinTweaks' skeleton cards carry the same class, so its rows keep their size when the real cards swap in. */
 @media (orientation: portrait) and (max-width: 43.75em) {
     .layout-mobile #reactRoot > div > main .overflowPortraitCard,
     .layout-mobile:where([data-theme]) #reactRoot > .skinBody .overflowPortraitCard {
-        width: 40vw;
+        width: 36vw;
+    }
+
+    /* Jellyfin Enhanced fills its grids on item pages with the same card, and at a row's size two of them leave a
+       quarter of the line empty. There they take the three columns of jellyfin's own grids (.portraitCard). */
+    .layout-mobile #reactRoot > div > main .vertical-wrap > .overflowPortraitCard,
+    .layout-mobile:where([data-theme]) #reactRoot > .skinBody .vertical-wrap > .overflowPortraitCard {
+        width: 33.3333%;
     }
 }
